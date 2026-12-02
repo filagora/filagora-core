@@ -5,6 +5,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-02
+
 ### Added
 
 - `Filagora\Core\Support\MailText`: `plain()` and `line()` put member-written text into a Markdown mail as text, so a title, subject or excerpt cannot add its own links or images.
