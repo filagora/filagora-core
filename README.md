@@ -119,6 +119,9 @@ a grantable entitlement; otherwise your `AccessChecker` answers for the mapped k
 Extend through documented contracts, events and registries. Anything not documented
 is `@internal`.
 
+Step-by-step guides: [adopt an existing database](docs/adopt-an-existing-database.md),
+[add a setting](docs/add-a-setting.md) and [add a health check](docs/add-a-health-check.md).
+
 ## Testing
 
 ```bash
