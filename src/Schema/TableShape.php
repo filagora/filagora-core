@@ -50,7 +50,7 @@ final readonly class TableShape
 
         foreach (Schema::getColumns($table) as $column) {
             $columns[$column['name']] = [
-                'type' => self::normaliseType($column['type']),
+                'type' => self::normaliseType(self::storedType($column['type'])),
                 'nullable' => $column['nullable'],
                 'default' => self::normaliseDefault($column['default']),
                 'collation' => $column['collation'],
@@ -238,6 +238,13 @@ final readonly class TableShape
             is_array($value) => (string) json_encode($value),
             default => (string) $value,
         };
+    }
+
+    private static function storedType(string $type): string
+    {
+        // MariaDB has no JSON type: the column is longtext with a check. Laravel 13.46 began calling
+        // it `json`, and a snapshot has to read the same under either framework version.
+        return strtolower($type) === 'json' && Schema::getConnection()->getDriverName() === 'mariadb' ? 'longtext' : $type;
     }
 
     /**
