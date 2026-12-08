@@ -5,6 +5,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A JSON column on MariaDB is read as `longtext` again. Laravel 13.46 reports it as `json`, which made every snapshot with such a column, and `filagora:adopt`, report a difference.
+
 ## [0.2.8] - 2026-12-02
 
 ### Added
